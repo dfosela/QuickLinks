@@ -1,0 +1,74 @@
+/* ==========================================================================
+   PomodoroSystem Component Styles
+   Toggle button y Pomodoro timer display (PomodoroTimer.astro)
+   ========================================================================== */
+
+/* ==========================================================================
+   Toggle Button (icono de tomate)
+   ========================================================================== */
+.pomodoro-system-toggle {
+    position: fixed;
+    top: var(--space-6);
+    right: calc(var(--space-6) + 150px);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.pomodoro-system-toggle:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px) rotate(15deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    color: rgb(240, 98, 98);
+}
+
+/* ==========================================================================
+   Timer Display Button (PomodoroTimer.astro)
+   ========================================================================== */
+.pomodoro-system-timer {
+    position: fixed;
+    top: var(--space-6);
+    right: calc(var(--space-6) + 200px);
+    width: 100px;
+    height: 40px;
+    gap: 10px;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.85);
+    display: none;
+    /* Hidden by default, shown by JS when timer active */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.pomodoro-system-timer:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    color: rgb(240, 98, 98);
+}

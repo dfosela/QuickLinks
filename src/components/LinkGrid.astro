@@ -1,0 +1,686 @@
+---
+/**
+ * LinkGrid Component
+ * Displays link cards and motivational quote below
+ */
+import "../styles/components/LinkGrid.css";
+---
+
+<section class="cards-section fade-in">
+    <div
+        id="admin-panel-container"
+        style="display: none; justify-content: flex-end; margin-bottom: 15px; padding: 0 5%; max-width: 1200px; margin-left: auto; margin-right: auto;"
+    >
+        <button
+            id="btn-manage-corp"
+            class="btn-secondary"
+            style="font-size: 0.9rem; padding: 0.5rem 1rem; display: flex; align-items: center; gap: 8px;"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-pencil"
+                ><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                ></path><path d="m15 5 4 4"></path></svg
+            >
+            Admin links
+        </button>
+    </div>
+    <div class="cards-grid" id="cards-grid">
+        <!-- Links will be injected here by client JS -->
+    </div>
+</section>
+
+<!-- Admin Corporate Links Modal -->
+<div class="add-link-modal" id="admin-corp-modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2 class="modal-title">Administrar Enlaces Corporativos</h2>
+            <button
+                class="modal-close"
+                id="admin-corp-close"
+                aria-label="Cerrar"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><line x1="18" y1="6" x2="6" y2="18"></line><line
+                        x1="6"
+                        y1="6"
+                        x2="18"
+                        y2="18"></line></svg
+                >
+            </button>
+        </div>
+        <div class="modal-body">
+            <div
+                id="admin-corp-list"
+                class="cards-grid"
+                style="grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px;"
+            >
+                <!-- Lista de links admin se inyecta aqui -->
+            </div>
+            <div class="form-group">
+                <label for="corp-link-name">Nombre</label>
+                <input
+                    type="text"
+                    id="corp-link-name"
+                    class="modal-input"
+                    placeholder="Ej. Hub Corporativo"
+                />
+            </div>
+            <div class="form-group">
+                <label for="corp-link-url">URL</label>
+                <input
+                    type="url"
+                    id="corp-link-url"
+                    class="modal-input"
+                    placeholder="https://..."
+                />
+            </div>
+            <div class="modal-actions">
+                <button id="save-corp-link" class="btn-primary"
+                    >Añadir Enlace</button
+                >
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay" id="admin-corp-overlay"></div>
+
+<!-- Add Link Modal -->
+<div class="add-link-modal" id="add-link-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Añadir Enlace</h2>
+            <button class="modal-close" id="modal-close" aria-label="Cerrar">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><line x1="18" y1="6" x2="6" y2="18"></line><line
+                        x1="6"
+                        y1="6"
+                        x2="18"
+                        y2="18"></line></svg
+                >
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="link-name">Nombre</label>
+                <input
+                    type="text"
+                    id="link-name"
+                    class="modal-input"
+                    placeholder="Ej. Google"
+                />
+            </div>
+            <div class="form-group">
+                <label for="link-url">URL</label>
+                <input
+                    type="url"
+                    id="link-url"
+                    class="modal-input"
+                    placeholder="https://..."
+                />
+            </div>
+            <div class="modal-actions">
+                <button id="save-link" class="btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay"></div>
+
+<!-- Delete Confirmation Modal -->
+<div class="delete-confirm-modal" id="delete-confirm-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Eliminar Enlace</h2>
+        </div>
+        <div class="modal-body">
+            <p class="delete-message">
+                ¿Estás seguro de que quieres eliminar este enlace?
+            </p>
+            <div class="modal-actions">
+                <button id="cancel-delete" class="btn-secondary"
+                    >Cancelar</button
+                >
+                <button id="confirm-delete" class="btn-danger">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="delete-overlay"></div>
+
+<!-- Motivational Quote (populated by random.js) -->
+<footer class="quote-footer fade-in">
+    <p class="motivational-quote">""</p>
+    <p class="quote-author">—</p>
+</footer>
+
+<!-- Date display in corner -->
+<div class="corner-date">
+    <span class="date-text" id="date-text"></span>
+</div>
+
+<script>
+    // Default Links (Failsafe)
+    const fallbackLinks = [
+        {
+            name: "Intranet",
+            url: "https://intranet.geniova.com",
+            isCorporate: true,
+            id: "def1",
+        },
+        {
+            name: "Extranet",
+            url: "https://app.geniova.com",
+            isCorporate: true,
+            id: "def2",
+        },
+        {
+            name: "Petición de Material",
+            url: "https://inventario.geniova.com/",
+            isCorporate: true,
+            id: "def3",
+        },
+        {
+            name: "Portal de Soporte",
+            url: "https://portal-soporte.geniova.com/",
+            isCorporate: true,
+            id: "def4",
+        },
+        {
+            name: "Planning Game",
+            url: "https://planning.geniova.com/",
+            isCorporate: true,
+            id: "def5",
+        },
+        {
+            name: "Sesame",
+            url: "https://app.sesametime.com/",
+            isCorporate: true,
+            id: "def6",
+        },
+    ];
+
+    const STORAGE_KEY = "geniovaLinks";
+
+    // wrapper to access DOM elements
+    const grid = document.getElementById("cards-grid");
+    const modal = document.getElementById("add-link-modal");
+    const overlay = document.getElementById("modal-overlay");
+    const closeBtn = document.getElementById("modal-close");
+    const saveBtn = document.getElementById("save-link");
+    const nameInput = document.getElementById("link-name") as HTMLInputElement;
+    const urlInput = document.getElementById("link-url") as HTMLInputElement;
+
+    // Admin Modal elements
+    const adminPanelContainer = document.getElementById(
+        "admin-panel-container",
+    );
+    const btnManageCorp = document.getElementById("btn-manage-corp");
+    const adminCorpModal = document.getElementById("admin-corp-modal");
+    const adminCorpOverlay = document.getElementById("admin-corp-overlay");
+    const adminCorpClose = document.getElementById("admin-corp-close");
+    const adminCorpList = document.getElementById("admin-corp-list");
+    const saveCorpBtn = document.getElementById("save-corp-link");
+    const corpNameInput = document.getElementById(
+        "corp-link-name",
+    ) as HTMLInputElement;
+    const corpUrlInput = document.getElementById(
+        "corp-link-url",
+    ) as HTMLInputElement;
+
+    // Delete modal elements
+    const deleteModal = document.getElementById("delete-confirm-modal");
+    const deleteOverlay = document.getElementById("delete-overlay");
+    const cancelDeleteBtn = document.getElementById("cancel-delete");
+    const confirmDeleteBtn = document.getElementById("confirm-delete");
+    let pendingDeleteIndex = -1;
+
+    // Drag and Drop State
+    let draggedIndex: number | null = null;
+    let links: Array<any> = [];
+
+    // Corporate Links State
+    let liveCorporateLinks: Array<any> = [];
+
+    async function loadLinks() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                links = JSON.parse(saved);
+
+                // Run one-time migration for returning users
+                let modified = false;
+                links.forEach((l: any) => {
+                    if (l.name === "Inventario") {
+                        l.name = "Petición de Material";
+                        modified = true;
+                    }
+                    // Retroactively tag old hardcoded corporate links so they can be synced
+                    if (
+                        !l.isCorporate &&
+                        fallbackLinks.some((fl) => fl.name === l.name)
+                    ) {
+                        l.isCorporate = true;
+                        l.id = fallbackLinks.find(
+                            (fl) => fl.name === l.name,
+                        )?.id;
+                        modified = true;
+                    }
+                });
+
+                if (modified) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+                }
+            } catch (e) {
+                links = [...fallbackLinks];
+            }
+        } else {
+            links = [...fallbackLinks];
+        }
+        renderLinks();
+    }
+
+    async function saveLinks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+        renderLinks();
+
+        // Sync with Firebase if logged in
+        if (window.authStore) {
+            const state = window.authStore.getState();
+            if (state.user && state.user.uid) {
+                try {
+                    const { ref, set } = await import("firebase/database");
+                    const dbLinksRef = ref(
+                        window.firebaseDB,
+                        `users/${state.user.uid}/links`,
+                    );
+                    await set(dbLinksRef, links);
+                    console.log("Links synced to Firebase successfully.");
+                } catch (e) {
+                    console.error("Error syncing links to Firebase:", e);
+                }
+            }
+        }
+    }
+
+    function deleteLink(index: number) {
+        pendingDeleteIndex = index;
+        deleteModal?.classList.add("visible");
+        deleteOverlay?.classList.add("visible");
+    }
+
+    function confirmDelete() {
+        if (pendingDeleteIndex >= 0) {
+            links.splice(pendingDeleteIndex, 1);
+            saveLinks();
+            pendingDeleteIndex = -1;
+        }
+        closeDeleteModal();
+    }
+
+    function closeDeleteModal() {
+        deleteModal?.classList.remove("visible");
+        deleteOverlay?.classList.remove("visible");
+    }
+
+    // Expose functionality to global scope securely if needed, but for now we attach event listeners directly
+    // in renderLinks, we need to bind delete events.
+
+    function renderLinks() {
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        // Determine if user is authorized for corporate links
+        let isGeniovaUser = false;
+        let isAdmin = false;
+        if (window.authStore) {
+            const state = window.authStore.getState();
+            if (state.user && state.user?.email?.endsWith("@geniova.com")) {
+                isGeniovaUser = true;
+            }
+            if (state.isAdmin) {
+                isAdmin = true;
+            }
+        }
+
+        if (adminPanelContainer) {
+            adminPanelContainer.style.display =
+                isGeniovaUser && isAdmin ? "flex" : "none";
+        }
+
+        let renderedCount = 0; // Keep track of actually rendered items for animation delay
+
+        links.forEach((link, index) => {
+            // Apply filtering logic
+            if (link.isCorporate && !isGeniovaUser) {
+                return; // Skip rendering this link entirely
+            }
+
+            const card = document.createElement("div");
+            card.className = "link-card-wrapper fade-in";
+            card.draggable = true; // Enable drag and drop
+            card.dataset.index = index.toString();
+            // Stagger animation based on actual rendered position
+            card.style.animationDelay = `${renderedCount * 0.05}s`;
+            renderedCount++;
+
+            let innerHtml = `
+                <a class="link-card" href="${link.url}" target="_blank" rel="noopener noreferrer">
+                    <span class="card-name">${link.name}</span>
+                </a>
+            `;
+
+            // Personal links can be deleted, corporate links are read-only for standard usage
+            if (!link.isCorporate) {
+                innerHtml += `
+                    <button class="delete-link-btn" title="Eliminar" aria-label="Eliminar enlace">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                `;
+            }
+
+            card.innerHTML = innerHtml;
+
+            // Delete event
+            if (!link.isCorporate) {
+                const deleteBtn = card.querySelector(".delete-link-btn");
+                deleteBtn?.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    deleteLink(index);
+                });
+            }
+
+            // Drag and Drop Events
+            card.addEventListener("dragstart", (e) => {
+                draggedIndex = index;
+                card.classList.add("dragging");
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = "move";
+                    // Need to set data to enable dragging in Firefox
+                    e.dataTransfer.setData("text/plain", index.toString());
+                }
+            });
+
+            card.addEventListener("dragover", (e) => {
+                e.preventDefault(); // Necessary to allow dropping
+                if (e.dataTransfer) {
+                    e.dataTransfer.dropEffect = "move";
+                }
+                const draggingElement = grid.querySelector(".dragging");
+                if (draggingElement && draggingElement !== card) {
+                    card.classList.add("drag-over");
+                }
+            });
+
+            card.addEventListener("dragleave", () => {
+                card.classList.remove("drag-over");
+            });
+
+            card.addEventListener("drop", (e) => {
+                e.preventDefault();
+                card.classList.remove("drag-over");
+
+                if (draggedIndex !== null && draggedIndex !== index) {
+                    // Reorder links array
+                    const itemToMove = links.splice(draggedIndex, 1)[0];
+                    links.splice(index, 0, itemToMove);
+                    saveLinks(); // Re-renders and saves locally & remotely
+                }
+            });
+
+            card.addEventListener("dragend", () => {
+                card.classList.remove("dragging");
+                draggedIndex = null;
+                // Clean up any remaining drag-over classes
+                document
+                    .querySelectorAll(".drag-over")
+                    .forEach((el) => el.classList.remove("drag-over"));
+            });
+
+            grid.appendChild(card);
+        });
+
+        // Add "Add Link" button card
+        const addCard = document.createElement("button");
+        addCard.className = "link-card add-link-card fade-in";
+        addCard.style.animationDelay = `${links.length * 0.05}s`;
+        addCard.innerHTML = `
+            <span class="card-icon-add">+</span>
+            <span class="card-name">Añadir</span>
+        `;
+        addCard.onclick = openModal;
+        grid.appendChild(addCard);
+    }
+
+    // Modal Logic
+    function openModal() {
+        if (modal && overlay) {
+            modal.classList.add("visible");
+            overlay.classList.add("visible");
+            nameInput.value = "";
+            urlInput.value = "";
+            nameInput.focus();
+        }
+    }
+
+    function closeModal() {
+        if (modal && overlay) {
+            modal.classList.remove("visible");
+            overlay.classList.remove("visible");
+        }
+    }
+
+    function handleSave() {
+        const name = nameInput.value.trim();
+        let url = urlInput.value.trim();
+
+        if (!name || !url) {
+            alert("Por favor completa ambos campos.");
+            return;
+        }
+
+        if (!url.startsWith("http")) {
+            url = "https://" + url;
+        }
+
+        links.push({ name, url, isCorporate: false });
+        saveLinks();
+        closeModal();
+    }
+
+    // ==== Admin Modal Logic ====
+    function openAdminCorpModal() {
+        if (adminCorpModal && adminCorpOverlay) {
+            adminCorpModal.classList.add("visible");
+            adminCorpOverlay.classList.add("visible");
+            corpNameInput.value = "";
+            corpUrlInput.value = "";
+            renderAdminCorpLinks();
+        }
+    }
+
+    function closeAdminCorpModal() {
+        if (adminCorpModal && adminCorpOverlay) {
+            adminCorpModal.classList.remove("visible");
+            adminCorpOverlay.classList.remove("visible");
+        }
+    }
+
+    function renderAdminCorpLinks() {
+        if (!adminCorpList) return;
+        adminCorpList.innerHTML = "";
+
+        liveCorporateLinks.forEach((link) => {
+            const row = document.createElement("div");
+            row.style.cssText =
+                "display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 10px 15px; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1);";
+
+            row.innerHTML = `
+                <div>
+                    <span style="font-weight: 500;">${link.name}</span>
+                    <span style="opacity: 0.6; font-size: 0.8rem; margin-left: 10px;">${link.url}</span>
+                </div>
+                <button class="delete-corp-btn" data-id="${link.id}" title="Eliminar" aria-label="Eliminar enlace" style="background: transparent; border: none; color: var(--danger-color); cursor: pointer; padding: 5px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+            `;
+
+            const delBtn = row.querySelector(".delete-corp-btn");
+            if (delBtn) {
+                delBtn.addEventListener("click", async () => {
+                    if (
+                        confirm(`¿Eliminar enlace corporativo "${link.name}"?`)
+                    ) {
+                        try {
+                            await (
+                                window as any
+                            ).corporateLinksHelper.deleteCorporateLink(link.id);
+                        } catch (e) {
+                            alert("Error al eliminar.");
+                        }
+                    }
+                });
+            }
+            adminCorpList.appendChild(row);
+        });
+    }
+
+    async function handleSaveCorp() {
+        const name = corpNameInput.value.trim();
+        let url = corpUrlInput.value.trim();
+
+        if (!name || !url) {
+            alert("Por favor completa ambos campos.");
+            return;
+        }
+
+        if (!url.startsWith("http")) {
+            url = "https://" + url;
+        }
+
+        try {
+            await (window as any).corporateLinksHelper.addCorporateLink({
+                name,
+                url,
+            });
+            corpNameInput.value = "";
+            corpUrlInput.value = "";
+        } catch (e) {
+            alert("Error al guardar enlace corporativo.");
+        }
+    }
+
+    // ==== Synchronization ====
+    function syncLinksWithCorporate() {
+        // Find existing corporate links in active user links
+        const existingCorpIds = new Set(
+            links.filter((l) => l.isCorporate).map((l) => l.id),
+        );
+        const liveCorpIds = new Set(liveCorporateLinks.map((l) => l.id));
+
+        // Remove deleted corporate links from user's links array
+        links = links.filter((l) => !l.isCorporate || liveCorpIds.has(l.id));
+
+        // Add new or update existing
+        liveCorporateLinks.forEach((liveLink) => {
+            const index = links.findIndex(
+                (l) =>
+                    l.id === liveLink.id ||
+                    (l.name === liveLink.name && l.url === liveLink.url),
+            );
+            if (index !== -1) {
+                // Update properties but maintain local position
+                links[index] = {
+                    ...links[index],
+                    ...liveLink,
+                    isCorporate: true,
+                };
+            } else {
+                // Not found, append to end
+                links.push({ ...liveLink, isCorporate: true });
+            }
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+    }
+
+    // Events
+    closeBtn?.addEventListener("click", closeModal);
+    overlay?.addEventListener("click", closeModal);
+    saveBtn?.addEventListener("click", handleSave);
+
+    // Admin Modal Events
+    btnManageCorp?.addEventListener("click", openAdminCorpModal);
+    adminCorpClose?.addEventListener("click", closeAdminCorpModal);
+    adminCorpOverlay?.addEventListener("click", closeAdminCorpModal);
+    saveCorpBtn?.addEventListener("click", handleSaveCorp);
+
+    // Delete modal events
+    cancelDeleteBtn?.addEventListener("click", closeDeleteModal);
+    confirmDeleteBtn?.addEventListener("click", confirmDelete);
+    deleteOverlay?.addEventListener("click", closeDeleteModal);
+
+    // Make LinkGrid reactive
+    window.addEventListener("GeniovaReady", () => {
+        if ((window as any).corporateLinksHelper) {
+            // Listen to corporate links dynamically
+            (window as any).corporateLinksHelper.subscribeToCorporateLinks(
+                (corpLinksObj: any) => {
+                    if (corpLinksObj) {
+                        liveCorporateLinks = Object.entries(corpLinksObj).map(
+                            ([id, data]) => ({
+                                id,
+                                ...(data as any),
+                            }),
+                        );
+                    } else {
+                        liveCorporateLinks = [];
+                    }
+                    syncLinksWithCorporate();
+                    renderLinks();
+                    if (adminCorpModal?.classList.contains("visible")) {
+                        renderAdminCorpLinks(); // update real-time if open
+                    }
+                },
+            );
+        }
+
+        if (window.authStore) {
+            window.authStore.addEventListener("auth-change", () => {
+                // Re-render when auth changes to hide/show corporate links dynamically
+                renderLinks();
+            });
+        }
+    });
+
+    // Initial load
+    loadLinks();
+</script>

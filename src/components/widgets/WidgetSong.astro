@@ -1,0 +1,30 @@
+---
+/**
+ * WidgetSong
+ * Displays song of the day
+ */
+import "../../styles/widgets.css";
+---
+
+<div id="slot-song" class="widget widget-song hidden">
+    <div class="widget-content">
+        <iframe
+            id="spotify-iframe"
+            width="100%"
+            height="100"
+            frameborder="0"
+            allowtransparency="true"
+            style="border-radius: 12px; margin-top: 8px;"
+            allow="encrypted-media"
+            class="hidden"></iframe>
+        <a
+            id="song-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="widget-link"
+        >
+            <span id="song-title">--</span>
+        </a>
+    </div>
+</div>

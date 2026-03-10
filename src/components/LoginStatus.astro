@@ -1,0 +1,102 @@
+---
+import "../styles/components/LoginStatus.css";
+---
+
+<button
+    id="login-btn"
+    class="login-btn hidden"
+    aria-label="Iniciar sesión con Microsoft"
+>
+    <span class="btn-icon">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"
+            ></path><polyline points="10 17 15 12 10 7"></polyline><line
+                x1="15"
+                y1="12"
+                x2="3"
+                y2="12"></line></svg
+        >
+    </span>
+    <span class="btn-text">Iniciar sesión</span>
+</button>
+
+<button id="logout-btn" class="login-btn hidden" aria-label="Cerrar sesión">
+    <span class="btn-icon">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline
+                points="16 17 21 12 16 7"></polyline><line
+                x1="21"
+                y1="12"
+                x2="9"
+                y2="12"></line></svg
+        >
+    </span>
+    <span class="btn-text">Cerrar sesión</span>
+</button>
+
+<script>
+    import { authStore } from "../store/authStore";
+
+    const loginBtn = document.getElementById("login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    function updateUI({ user }) {
+        if (user) {
+            if (loginBtn) loginBtn.classList.add("hidden");
+            if (logoutBtn) {
+                logoutBtn.classList.remove("hidden");
+                logoutBtn.title = `Conectado como ${user.displayName || user.email}`;
+            }
+        } else {
+            if (loginBtn) loginBtn.classList.remove("hidden");
+            if (logoutBtn) logoutBtn.classList.add("hidden");
+        }
+    }
+
+    // Initial state
+    updateUI(authStore.getState());
+
+    // Subscribe to changes
+    authStore.addEventListener("auth-change", (e) => {
+        // @ts-ignore
+        updateUI(e.detail);
+    });
+
+    // Event Listeners
+    if (loginBtn) {
+        loginBtn.addEventListener("click", () => {
+            authStore.signIn();
+        });
+    }
+
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+            authStore.signOut();
+        });
+    }
+</script>
+
+<style>
+    /* Moved to LoginStatus.css – only keeping utility class */
+    .hidden {
+        display: none !important;
+    }
+</style>

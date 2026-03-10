@@ -1,0 +1,384 @@
+---
+/**
+ * Customizer Component
+ * Settings panel to toggle visibility and edit widgets
+ */
+import "../styles/components/Customizer.css";
+---
+
+<!-- Toggle Button -->
+<button
+    id="customizer-toggle"
+    class="customizer-toggle"
+    aria-label="Personalizar entorno"
+    title="Personalizar"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+        ></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+        ></path>
+    </svg>
+</button>
+
+<!-- Settings Panel -->
+<div id="customizer-panel" class="customizer-panel" aria-hidden="true">
+    <div class="panel-header">
+        <h2 class="panel-title">Personalizar</h2>
+        <button
+            id="customizer-close"
+            class="panel-close"
+            aria-label="Cerrar personalización"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div class="panel-content">
+        <!-- Visibility Section -->
+        <div class="settings-section">
+            <h3>Visibilidad</h3>
+
+            <div class="setting-item">
+                <label for="showTitle" class="setting-label">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="setting-icon"
+                    >
+                        <path d="M4 4h16"></path>
+                        <path d="M12 4v16"></path>
+                    </svg>
+                    Título
+                </label>
+                <label class="switch">
+                    <input type="checkbox" id="showTitle" checked />
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label for="showTime" class="setting-label">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="setting-icon"
+                        ><circle cx="12" cy="12" r="10"></circle><polyline
+                            points="12 6 12 12 16 14"></polyline></svg
+                    >
+                    Reloj
+                </label>
+                <label class="switch">
+                    <input type="checkbox" id="showTime" checked />
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label for="showGreeting" class="setting-label">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="setting-icon"
+                        ><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg
+                    >
+                    Saludo
+                </label>
+                <label class="switch">
+                    <input type="checkbox" id="showGreeting" checked />
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label for="showQuote" class="setting-label">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="setting-icon"
+                        ><path
+                            d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
+                        ></path><path
+                            d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
+                        ></path></svg
+                    >
+                    Cita del día
+                </label>
+                <label class="switch">
+                    <input type="checkbox" id="showQuote" checked />
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Widgets Section (Hidden by default, shown for Admins) -->
+        <div id="widgets-section" class="widgets-section-wrapper hidden">
+            <div class="settings-section">
+                <h3>Widgets</h3>
+
+                <div class="widgets-scroll-container">
+                    <!-- Weather -->
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="showWeather" class="setting-label">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="setting-icon"
+                                    ><path
+                                        d="M17.5 19c0-1.7-1.3-3-3-3h-11c-1.7 0-3 1.3-3 3s1.3 3 3 3h11c1.7 0 3-1.3 3-3z"
+                                    ></path><path
+                                        d="M19 19c2.8 0 5-2.2 5-5 0-2.4-1.7-4.4-4-4.9C19.8 4.7 15.6 1 10.5 1 5.9 1 2 4.4 1 8.5"
+                                    ></path></svg
+                                >
+                                Clima
+                            </label>
+                            <label class="switch">
+                                <input type="checkbox" id="showWeather" />
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-detail" data-for="showWeather">
+                            <label for="weatherCity">Ciudad</label>
+                            <input
+                                type="text"
+                                id="weatherCity"
+                                class="setting-input"
+                                placeholder="Ej. Madrid"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Saint -->
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="showSaint" class="setting-label">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="setting-icon"
+                                    ><path d="M8 2v4"></path><path d="M16 2v4"
+                                    ></path><rect
+                                        x="3"
+                                        y="4"
+                                        width="18"
+                                        height="18"
+                                        rx="2"></rect><path d="M3 10h18"
+                                    ></path></svg
+                                >
+                                Santo del día
+                            </label>
+                            <label class="switch">
+                                <input type="checkbox" id="showSaint" />
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-detail" data-for="showSaint">
+                            <label for="saintText">Nombre</label>
+                            <input
+                                type="text"
+                                id="saintText"
+                                class="setting-input"
+                                placeholder="Ej. San Juan"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Daily Info -->
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="showDailyInfo" class="setting-label">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="setting-icon"
+                                    ><circle cx="12" cy="12" r="10"
+                                    ></circle><path d="M12 16v-4"></path><path
+                                        d="M12 8h.01"></path></svg
+                                >
+                                Info del día
+                            </label>
+                            <label class="switch">
+                                <input type="checkbox" id="showDailyInfo" />
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-detail" data-for="showDailyInfo">
+                            <label for="dailyInfoText">Texto</label>
+                            <textarea
+                                id="dailyInfoText"
+                                class="setting-textarea"
+                                rows="2"
+                                placeholder="Información importante..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Song -->
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <label for="showSong" class="setting-label">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="setting-icon"
+                                    ><path d="M9 18V5l12-2v13"></path><circle
+                                        cx="6"
+                                        cy="18"
+                                        r="3"></circle><circle
+                                        cx="18"
+                                        cy="16"
+                                        r="3"></circle></svg
+                                >
+                                Canción
+                            </label>
+                            <label class="switch">
+                                <input type="checkbox" id="showSong" />
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-detail" data-for="showSong">
+                            <label for="songTitle">Título</label>
+                            <input
+                                type="text"
+                                id="songTitle"
+                                class="setting-input"
+                                placeholder="Título de la canción"
+                            />
+                            <label for="songUrl">Enlace</label>
+                            <input
+                                type="url"
+                                id="songUrl"
+                                class="setting-input"
+                                placeholder="https://..."
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer actions also protected or logic handled in JS -->
+    <div id="panel-footer" class="panel-footer hidden">
+        <button id="reset-settings" class="btn-outline">Restablecer</button>
+        <button id="save-settings" class="btn-primary">Guardar</button>
+    </div>
+</div>
+
+<div id="customizer-overlay" class="customizer-overlay" aria-hidden="true">
+</div>
+
+<script>
+    import { authStore } from "../store/authStore";
+
+    // DOM elements for admin-only sections
+    const widgetsSection = document.getElementById("widgets-section");
+    const panelFooter = document.getElementById("panel-footer");
+
+    // Update visibility based on admin status
+    function updateVisibility(isAdmin: boolean) {
+        if (isAdmin) {
+            widgetsSection?.classList.remove("hidden");
+            panelFooter?.classList.remove("hidden");
+        } else {
+            widgetsSection?.classList.add("hidden");
+            panelFooter?.classList.add("hidden");
+        }
+    }
+
+    // Initial check
+    const state = authStore.getState();
+    updateVisibility(state.isAdmin);
+
+    // Subscribe to admin status changes
+    authStore.addEventListener("auth-change", (e: Event) => {
+        updateVisibility((e as CustomEvent).detail.isAdmin);
+    });
+</script>
+
+<style>
+    /* Add utility class for hidden */
+    .hidden {
+        display: none !important;
+    }
+</style>

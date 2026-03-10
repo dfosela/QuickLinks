@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Customizer Component Styles
+   Panel lateral + settings + switches Apple-style
+   ========================================================================== */
+
+/* ==========================================================================
+   Toggle Button
+   ========================================================================== */
+.customizer-toggle {
+    position: fixed;
+    top: var(--space-6);
+    left: var(--space-6);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.customizer-toggle:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px) rotate(15deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.customizer-toggle:active {
+    transform: scale(0.96) rotate(15deg);
+}
+
+/* ==========================================================================
+   Panel
+   ========================================================================== */
+.customizer-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 360px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    border-right: 0.5px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.customizer-panel.open {
+    transform: translateX(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px;
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    letter-spacing: -0.01em;
+}
+
+.panel-close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel-close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.panel-close:active {
+    transform: scale(0.94);
+}
+
+.panel-content {
+    flex: 1;
+    overflow-y: hidden;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-footer {
+    padding: 20px 28px 24px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   Settings
+   ========================================================================== */
+.settings-section {
+    margin-bottom: 28px;
+}
+
+.settings-section h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+/* Widgets Section Wrapper */
+.widgets-section-wrapper {
+    margin-top: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.widgets-section-wrapper .settings-section {
+    margin-bottom: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Widgets Scroll Container */
+.widgets-scroll-container {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    margin-right: -8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.widgets-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.widgets-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.widgets-scroll-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+.widgets-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.setting-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.setting-icon {
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.2s;
+}
+
+.setting-item:hover .setting-icon {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.divider {
+    border: 0;
+    height: 0.5px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 24px 0;
+}
+
+/* Setting Groups */
+.setting-group {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.setting-group:focus-within {
+    border-color: rgba(99, 102, 241, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.setting-group .setting-item {
+    margin-bottom: 0;
+}
+
+.setting-detail {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+    display: none;
+    animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.setting-group:has(input[type='checkbox']:checked) .setting-detail {
+    display: block;
+}
+
+.setting-input,
+.setting-textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: rgba(255, 255, 255, 0.95);
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.setting-input::placeholder,
+.setting-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.setting-input:focus,
+.setting-textarea:focus {
+    outline: none;
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.setting-input:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Switches - Apple Style
+   ========================================================================== */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: all;
+    z-index: 1;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.slider:before {
+    position: absolute;
+    content: '';
+    height: 24px;
+    width: 24px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked+.slider {
+    background-color: rgba(99, 102, 241, 0.85);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15),
+        inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+.slider.round {
+    border-radius: 28px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-primary,
+.btn-outline {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: -0.01em;
+}
+
+.btn-primary {
+    background: rgba(99, 102, 241, 0.85);
+    color: white;
+    border: none;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+}
+
+.btn-primary:hover {
+    background: rgba(79, 82, 221, 0.95);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.95);
+    transform: translateY(-1px);
+}
+
+.btn-outline:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Overlay
+   ========================================================================== */
+.customizer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 250;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.customizer-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 600px) {
+    .customizer-panel {
+        width: 85%;
+        max-width: 320px;
+    }
+
+    .customizer-toggle {
+        top: var(--space-4);
+        left: var(--space-4);
+    }
+}

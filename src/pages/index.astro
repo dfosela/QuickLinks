@@ -1,0 +1,116 @@
+---
+/**
+ * GeniovaLink - Home Page
+ * Corporate subdomain portal inspired by Momentum
+ */
+
+import HeaderClock from "../components/HeaderClock.astro";
+import LinkGrid from "../components/LinkGrid.astro";
+import Customizer from "../components/Customizer.astro";
+import BackgroundSelector from "../components/BackgroundSelector.astro";
+import InterfaceCustomizer from "../components/InterfaceCustomizer.astro";
+import WidgetWeather from "../components/widgets/WidgetWeather.astro";
+import WidgetSaint from "../components/widgets/WidgetSaint.astro";
+import WidgetDailyInfo from "../components/widgets/WidgetDailyInfo.astro";
+import WidgetSong from "../components/widgets/WidgetSong.astro";
+import LoginStatus from "../components/LoginStatus.astro";
+import AlarmSystem from "../components/AlarmSystem.astro";
+import PomodoroSystem from "../components/PomodoroSystem.astro";
+import "../styles/base.css";
+import PomodoroTimer from "../components/PomodoroTimer.astro";
+
+// Background image will be set by client-side script
+// This ensures a new random image on each page load (not just each build)
+const backgroundImage = "/images/default.jpg"; // Placeholder until client-side script loads
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="GeniovaLink - Portal corporativo de enlaces a subdominios internos"
+        />
+        <meta name="theme-color" content="#1a1a2e" />
+        <title>GeniovaLink | Portal Corporativo</title>
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="/favicon.png" />
+
+        <!-- Preconnect to Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <!-- Skip Link for Accessibility -->
+        <a href="#main-content" class="skip-link"
+            >Saltar al contenido principal</a
+        >
+
+        <!-- Hero Background - Random image from /images folder -->
+        <div class="hero-background">
+            <img
+                src={backgroundImage}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+            />
+        </div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-container">
+            <HeaderClock />
+            <LinkGrid />
+
+            <div id="slot-widgets" class="widgets-container fade-in">
+                <WidgetWeather />
+                <WidgetSaint />
+                <WidgetDailyInfo />
+                <WidgetSong />
+            </div>
+        </main>
+
+        <LoginStatus />
+        <InterfaceCustomizer />
+        <BackgroundSelector />
+        <Customizer />
+        <AlarmSystem />
+        <PomodoroSystem />
+        <PomodoroTimer />
+
+        <!-- Application Scripts (SSG Compatible) -->
+        <script>
+            import { db } from "../lib/firebase.js";
+            import { authStore } from "../store/authStore.js";
+            import * as adminWidgets from "../lib/adminWidgets.js";
+            import * as backgroundImages from "../lib/backgroundImages.js";
+            import * as corporateLinksHelper from "../lib/corporateLinks.js";
+
+            // Expose to window for public scripts
+            window.firebaseDB = db;
+            window.authStore = authStore;
+            window.adminWidgets = adminWidgets;
+            window.backgroundImagesHelper = backgroundImages;
+            window.corporateLinksHelper = corporateLinksHelper;
+
+            // Dispatch event to notify that dependencies are ready
+            // settings.js listens for this event
+            window.dispatchEvent(new Event("GeniovaReady"));
+            console.log("Geniova dependencies initialized");
+        </script>
+
+        <script src="/scripts/random.js" defer></script>
+        <script src="/scripts/backgrounds.js" defer></script>
+        <script src="/scripts/alarms.js" defer></script>
+        <script src="/scripts/main.js" defer></script>
+        <script src="/scripts/settings.js" defer></script>
+        <script src="/scripts/pomodoro.js" defer></script>
+    </body>
+</html>

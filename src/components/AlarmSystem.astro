@@ -1,0 +1,365 @@
+---
+/**
+ * AlarmSystem Component
+ * Displays the clock icon and a Glassmorphism modal to manage alarms
+ */
+import "../styles/components/AlarmSystem.css";
+---
+
+<!-- Alarm System Button -->
+<button
+    class="alarm-system-toggle"
+    id="alarm-system-toggle"
+    aria-label="Gestor de Alarmas"
+    title="Alarmas"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+    </svg>
+</button>
+
+<!-- Alarm System Modal -->
+<div class="alarm-system-modal" id="alarm-system-modal">
+    <div class="ic-modal-content">
+        <div class="ic-modal-header">
+            <h2 class="ic-modal-title">Gestión de Alarmas</h2>
+            <button
+                class="ic-modal-close"
+                id="alarm-modal-close"
+                aria-label="Cerrar"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="ic-modal-body alarm-modal-body">
+            <div class="alarm-form-section">
+                <p class="ic-description" style="margin-bottom: 24px;">
+                    Configura alertas y recordatorios a lo largo del día.
+                </p>
+
+                <div class="setting-item-column">
+                    <h3 class="ic-section-title">Título</h3>
+                    <input
+                        type="text"
+                        id="alarmTitle"
+                        class="setting-input"
+                        placeholder="Ej. Reunión..."
+                    />
+                </div>
+
+                <div class="setting-item-column">
+                    <h3 class="ic-section-title">Hora</h3>
+                    <!-- specific wrapper to ensure clickability covers whole area and customizes input -->
+                    <div
+                        class="time-input-wrapper"
+                        onclick="document.getElementById('alarmTime').showPicker()"
+                    >
+                        <input
+                            type="time"
+                            id="alarmTime"
+                            class="setting-input time-input"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div class="setting-item-column">
+                    <h3 class="ic-section-title">Repetir (Días)</h3>
+                    <div class="alarm-days-grid" id="alarmDaysGrid">
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="1" /> L</label
+                        >
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="2" /> M</label
+                        >
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="3" /> X</label
+                        >
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="4" /> J</label
+                        >
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="5" /> V</label
+                        >
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="6" /> S</label
+                        >
+                        <label class="day-checkbox"
+                            ><input type="checkbox" value="0" /> D</label
+                        >
+                    </div>
+                </div>
+
+                <div class="setting-item" style="margin-top: 10px;">
+                    <h3 class="ic-section-title" style="margin: 0;">
+                        Sonido (.mp3)
+                    </h3>
+                    <label class="switch">
+                        <input type="checkbox" id="alarmSound" checked />
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <button
+                    id="add-alarm-btn"
+                    class="btn-primary"
+                    style="width: 100%; margin-top: 20px;">Añadir Alarma</button
+                >
+            </div>
+
+            <!-- Right Column: List -->
+            <div class="alarm-list-section">
+                <h3 class="ic-section-title">Tus Alarmas</h3>
+                <div id="alarms-list" class="alarms-list">
+                    <!-- Alarms injected via JS -->
+                </div>
+
+                <div
+                    class="ic-info"
+                    style="margin-top: auto; padding-top:20px;"
+                >
+                    Las alarmas se guardarán localmente en el navegador.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="alarm-system-overlay" id="alarm-system-overlay"></div>
+
+<!-- Alarm Fired Full-Screen Modal -->
+<div class="alarm-fired-overlay" id="alarm-fired-overlay"></div>
+<div class="alarm-fired-modal" id="alarm-fired-modal">
+    <div class="alarm-fired-content">
+        <!-- Pulsing bell icon -->
+        <div class="alarm-fired-icon-wrapper">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="alarm-fired-icon"
+            >
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+        </div>
+
+        <!-- Alarm info -->
+        <div class="alarm-fired-info">
+            <p class="alarm-fired-label">Alarma</p>
+            <h2 class="alarm-fired-title" id="triggered-alarm-title">Alarma</h2>
+            <p class="alarm-fired-time" id="triggered-alarm-time">00:00</p>
+        </div>
+
+        <!-- Stop button -->
+        <button id="dismiss-alarm-btn" class="alarm-fired-stop-btn">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <rect x="6" y="6" width="12" height="12" rx="2" ry="2"></rect>
+            </svg>
+            Parar alarma
+        </button>
+    </div>
+</div>
+
+<style>
+    /* Add internal layout styles replicating customizer where needed */
+    .alarm-system-toggle {
+        position: fixed;
+        /* Positioned differently directly in main.css */
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 0.5px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 200;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .alarm-system-toggle:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px) rotate(15deg);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .alarm-system-modal {
+        width: 600px; /* Wider modal */
+        background: rgba(255, 255, 255, 0.08); /* Matching other modals */
+        border: 0.5px solid rgba(255, 255, 255, 0.12); /* Matching other modals */
+    }
+
+    .alarm-days-grid {
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        margin-bottom: 0px; /* Margin gets handled by the column wrapper now */
+        margin-top: 0px;
+    }
+    .day-checkbox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+    .day-checkbox:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    .day-checkbox:has(input:checked) {
+        background: rgba(99, 102, 241, 0.4);
+        border-color: rgba(99, 102, 241, 0.8);
+        color: white;
+    }
+    .day-checkbox input {
+        display: none;
+    }
+
+    /* Vertical Inputs */
+    .setting-item-column {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 32px; /* Increased margin between sections */
+    }
+
+    /* Target the section titles directly inside the column for inner spacing */
+    .setting-item-column > .ic-section-title {
+        margin-top: 0;
+        margin-bottom: 12px; /* Space between title and input */
+    }
+
+    /* Time Input Fixes */
+    .time-input-wrapper {
+        position: relative;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .time-input {
+        width: 100%;
+        cursor: pointer;
+        margin-top: 0; /* Reset margins we added globally */
+        margin-bottom: 0;
+        font-size: 16px; /* A bit larger to match web */
+    }
+
+    /* Hide the clock icon mostly present on webkit browsers */
+    .time-input::-webkit-calendar-picker-indicator {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    /* List Area */
+    .alarms-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1; /* take remaining height */
+        overflow-y: auto;
+        padding-right: 5px;
+        margin-top: 12px;
+    }
+
+    /* Add Custom Scrollbar specifically to alarm list */
+    .alarms-list::-webkit-scrollbar {
+        width: 4px;
+    }
+    .alarms-list::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+    }
+
+    /* Layout styling for twin columns */
+    .alarm-modal-body {
+        display: flex;
+        flex-direction: row;
+        gap: 40px;
+        height: 100%;
+        align-items: flex-start; /* Ensure columns don't stretch unnecessarily */
+        width: 100%;
+    }
+
+    .alarm-form-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border-right: 0.5px solid rgba(255, 255, 255, 0.1);
+        padding-right: 40px; /* Space inside the border */
+        height: 100%;
+    }
+
+    .alarm-list-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    /* Responsive adjustment for Mobile */
+    @media (max-width: 650px) {
+        .alarm-modal-body {
+            flex-direction: column;
+            gap: 20px;
+        }
+        .alarm-form-section {
+            border-right: none;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+            padding-right: 0;
+            padding-bottom: 20px;
+        }
+    }
+</style>

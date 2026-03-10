@@ -1,0 +1,516 @@
+---
+/**
+ * BackgroundSelector Component
+ * Allows users to choose between random backgrounds, gallery selection, or custom images
+ */
+import "../styles/components/BackgroundSelector.css";
+---
+
+<!-- Background Selector Button -->
+<button
+    class="background-selector-toggle"
+    id="bg-selector-toggle"
+    aria-label="Personalizar fondo"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+    </svg>
+</button>
+
+<!-- Background Selector Modal -->
+<div class="background-selector-modal" id="bg-selector-modal">
+    <div class="bg-modal-content">
+        <div class="bg-modal-header">
+            <h2 class="bg-modal-title">Personalizar Fondo</h2>
+            <button
+                class="bg-modal-close"
+                id="bg-modal-close"
+                aria-label="Cerrar"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="bg-modal-body">
+            <!-- Mode Selection -->
+            <div class="bg-mode-selection">
+                <button class="bg-mode-btn active" data-mode="random">
+                    <span class="mode-icon">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                    </span>
+                    <span class="mode-label">Aleatorio</span>
+                </button>
+                <button class="bg-mode-btn" data-mode="gallery">
+                    <span class="mode-icon">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </span>
+                    <span class="mode-label">Galería</span>
+                </button>
+                <button class="bg-mode-btn" data-mode="custom">
+                    <span class="mode-icon">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                            ></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </span>
+                    <span class="mode-label">Personalizado</span>
+                </button>
+            </div>
+
+            <!-- Random Mode (default) -->
+            <div class="bg-mode-content" data-mode-content="random">
+                <p class="mode-description">
+                    El fondo cambiará aleatoriamente cada vez que cargues la
+                    página.
+                </p>
+            </div>
+
+            <!-- Gallery Mode -->
+            <div class="bg-mode-content hidden" data-mode-content="gallery">
+                <p class="mode-description">
+                    Selecciona una o varias imágenes. Con varias, podrás
+                    configurar la frecuencia de rotación.
+                </p>
+                <div class="bg-gallery-grid" id="bg-gallery-grid">
+                    <!-- Gallery thumbnails will be loaded by JavaScript -->
+                </div>
+                <!-- Selection counter -->
+                <div
+                    class="bg-gallery-options"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;"
+                >
+                    <p
+                        class="bg-selection-counter"
+                        id="bg-selection-counter"
+                        style="margin: 0;"
+                    >
+                    </p>
+                    <div
+                        class="bg-frequency-selector hidden"
+                        id="bg-frequency-container"
+                    >
+                        <label
+                            for="bg-frequency"
+                            class="custom-label"
+                            style="font-size: 0.85rem; margin-right: 5px;"
+                            >Frecuencia:</label
+                        >
+                        <select
+                            id="bg-frequency"
+                            class="custom-input"
+                            style="padding: 4px 8px; width: auto; display: inline-block;"
+                        >
+                            <option value="reload">Al recargar</option>
+                            <option value="15m">Cada 15 min</option>
+                            <option value="30m">Cada 30 min</option>
+                            <option value="1h">Cada hora</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Mode -->
+            <div class="bg-mode-content hidden" data-mode-content="custom">
+                <p class="mode-description">Usa una imagen personalizada:</p>
+                <div class="custom-input-group">
+                    <label for="bg-custom-url" class="custom-label"
+                        >URL de la imagen:</label
+                    >
+                    <input
+                        type="url"
+                        id="bg-custom-url"
+                        class="custom-input"
+                        placeholder="https://ejemplo.com/imagen.jpg"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-modal-footer">
+            <button class="btn-reset" id="btn-reset-bg">Restablecer</button>
+            <button class="btn-save" id="btn-save-bg">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Background Selector Overlay -->
+<div class="background-selector-overlay" id="bg-selector-overlay"></div>
+
+<script>
+    /**
+     * Background Selector - Inline Script (multi-select with random rotation)
+     */
+
+    // Background images list
+    const BACKGROUND_IMAGES = [
+        "/images/autumn_forest_1770122258037.png",
+        "/images/bamboo_forest_1770122422306.png",
+        "/images/beach-1.jpg",
+        "/images/canyon_landscape_1770122504637.png",
+        "/images/cherry_blossoms_1770122352451.png",
+        "/images/city_skyline_1770122291266.png",
+        "/images/desert_dunes_1770122307550.png",
+        "/images/forest-1.jpg",
+        "/images/lavender_field_1770122382414.png",
+        "/images/misty_mountains_1770122397401.png",
+        "/images/mountain_lake_1770122241534.png",
+        "/images/mountains-1.jpg",
+        "/images/northern_lights_1770122336911.png",
+        "/images/ocean_waves_1770122367045.png",
+        "/images/rice_terraces_1770122520337.png",
+        "/images/snowy_peaks_1770122467315.png",
+        "/images/starry_night_1770122437544.png",
+        "/images/sunset_clouds_1770122481059.png",
+        "/images/tropical_beach_1770122275448.png",
+        "/images/waterfall_jungle_1770122451929.png",
+    ];
+
+    // State
+    let currentMode = "random";
+    let selectedImages = []; // multi-select array
+    let customImageUrl = null;
+    let bgFrequency = "reload";
+
+    // DOM Elements
+    const toggle = document.getElementById("bg-selector-toggle");
+    const modal = document.getElementById("bg-selector-modal");
+    const overlay = document.getElementById("bg-selector-overlay");
+    const closeBtn = document.getElementById("bg-modal-close");
+    const modeButtons = document.querySelectorAll(".bg-mode-btn");
+    const galleryGrid = document.getElementById("bg-gallery-grid");
+    const selectionCounter = document.getElementById("bg-selection-counter");
+    const frequencyContainer = document.getElementById(
+        "bg-frequency-container",
+    );
+    const frequencySelect = document.getElementById("bg-frequency");
+    const saveBtn = document.getElementById("btn-save-bg");
+    const resetBtn = document.getElementById("btn-reset-bg");
+    const customUrlInput = document.getElementById("bg-custom-url");
+
+    console.log("BackgroundSelector: Component script loaded (multi-select)");
+
+    // Update the counter badge text
+    function updateCounter() {
+        if (!selectionCounter) return;
+        const n = selectedImages.length;
+        if (n === 0) {
+            selectionCounter.textContent = "";
+            if (frequencyContainer) frequencyContainer.classList.add("hidden");
+        } else if (n === 1) {
+            selectionCounter.textContent = "1 imagen seleccionada — fondo fijo";
+            if (frequencyContainer) frequencyContainer.classList.add("hidden");
+        } else {
+            selectionCounter.textContent = `${n} imágenes seleccionadas`;
+            if (frequencyContainer)
+                frequencyContainer.classList.remove("hidden");
+        }
+    }
+
+    // Load saved preferences
+    function loadPreferences() {
+        const saved = localStorage.getItem("geniovaBackgroundPreferences");
+        if (saved) {
+            try {
+                const prefs = JSON.parse(saved);
+                currentMode = prefs.mode || "random";
+                customImageUrl = prefs.customImageUrl || null;
+                bgFrequency = prefs.bgFrequency || "reload";
+                // Support both old (selectedImage) and new (selectedImages) format
+                if (
+                    Array.isArray(prefs.selectedImages) &&
+                    prefs.selectedImages.length > 0
+                ) {
+                    selectedImages = prefs.selectedImages;
+                } else if (prefs.selectedImage) {
+                    selectedImages = [prefs.selectedImage];
+                } else {
+                    selectedImages = [];
+                }
+
+                if (frequencySelect) {
+                    frequencySelect.value = bgFrequency;
+                }
+
+                console.log("BackgroundSelector: Loaded preferences:", prefs);
+                return prefs;
+            } catch (e) {
+                console.error(
+                    "BackgroundSelector: Error loading preferences",
+                    e,
+                );
+            }
+        }
+        return {
+            mode: "random",
+            selectedImages: [],
+            customImageUrl: null,
+            bgFrequency: "reload",
+        };
+    }
+
+    // Save preferences
+    function savePreferences() {
+        const prefs = {
+            mode: currentMode,
+            selectedImages: selectedImages,
+            // keep selectedImage for backwards compat with random.js
+            selectedImage: selectedImages[0] || null,
+            customImageUrl: customImageUrl,
+            bgFrequency: frequencySelect ? frequencySelect.value : "reload",
+        };
+        localStorage.setItem(
+            "geniovaBackgroundPreferences",
+            JSON.stringify(prefs),
+        );
+        window.dispatchEvent(new Event("geniovaBackgroundChanged"));
+        console.log("BackgroundSelector: Saved preferences:", prefs);
+    }
+
+    // Apply background based on current preferences
+    function applyBackground() {
+        const heroBackground = document.querySelector(".hero-background img");
+        if (!heroBackground) {
+            console.warn("BackgroundSelector: Hero background not found");
+            return;
+        }
+
+        if (currentMode === "random") {
+            const randomImage =
+                BACKGROUND_IMAGES[
+                    Math.floor(Math.random() * BACKGROUND_IMAGES.length)
+                ];
+            heroBackground.src = randomImage;
+            console.log(
+                "BackgroundSelector: Applied random background:",
+                randomImage,
+            );
+        } else if (currentMode === "gallery" && selectedImages.length > 0) {
+            // Pick random from selection (single = fixed, multiple = rotation)
+            const pick =
+                selectedImages[
+                    Math.floor(Math.random() * selectedImages.length)
+                ];
+            heroBackground.src = pick;
+            console.log(
+                "BackgroundSelector: Applied gallery image:",
+                pick,
+                `(${selectedImages.length} in pool)`,
+            );
+        } else if (currentMode === "custom" && customImageUrl) {
+            heroBackground.src = customImageUrl;
+            console.log("BackgroundSelector: Applied custom image");
+        }
+    }
+
+    // Open modal
+    function openModal() {
+        modal.classList.add("open");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        updateModeUI();
+    }
+
+    // Close modal
+    function closeModal() {
+        modal.classList.remove("open");
+        overlay.classList.remove("visible");
+        document.body.style.overflow = "";
+    }
+
+    // Update mode UI
+    function updateModeUI() {
+        modeButtons.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.mode === currentMode);
+        });
+        document.querySelectorAll(".bg-mode-content").forEach((content) => {
+            content.classList.toggle(
+                "hidden",
+                content.dataset.modeContent !== currentMode,
+            );
+        });
+        if (currentMode === "gallery") {
+            populateGallery();
+        }
+        if (currentMode === "custom" && customImageUrl) {
+            customUrlInput.value = customImageUrl;
+        }
+    }
+
+    // Populate gallery with multi-select thumbnails
+    function populateGallery() {
+        galleryGrid.innerHTML = "";
+
+        BACKGROUND_IMAGES.forEach((imagePath) => {
+            const thumbnail = document.createElement("div");
+            thumbnail.className = "gallery-thumbnail";
+            // Mark as selected if in current selection
+            if (selectedImages.includes(imagePath)) {
+                thumbnail.classList.add("selected");
+            }
+
+            const img = document.createElement("img");
+            img.src = imagePath;
+            img.alt = "Background option";
+            img.loading = "lazy";
+            thumbnail.appendChild(img);
+
+            // Toggle selection on click (multi-select)
+            thumbnail.addEventListener("click", () => {
+                const idx = selectedImages.indexOf(imagePath);
+                if (idx === -1) {
+                    // Add to selection
+                    selectedImages.push(imagePath);
+                    thumbnail.classList.add("selected");
+                } else {
+                    // Remove from selection
+                    selectedImages.splice(idx, 1);
+                    thumbnail.classList.remove("selected");
+                }
+                updateCounter();
+                console.log("BackgroundSelector: Selection:", selectedImages);
+            });
+
+            galleryGrid.appendChild(thumbnail);
+        });
+
+        updateCounter();
+    }
+
+    // Switch mode
+    function switchMode(mode) {
+        currentMode = mode;
+        updateModeUI();
+    }
+
+    // Save and apply
+    function saveAndApply() {
+        if (currentMode === "custom") {
+            const url = customUrlInput.value.trim();
+            if (url) customImageUrl = url;
+        }
+        savePreferences();
+        applyBackground();
+        closeModal();
+    }
+
+    // Reset to default (random)
+    function resetToDefault() {
+        currentMode = "random";
+        selectedImages = [];
+        customImageUrl = null;
+        bgFrequency = "reload";
+        if (customUrlInput) customUrlInput.value = "";
+        if (frequencySelect) frequencySelect.value = "reload";
+        savePreferences();
+        applyBackground();
+        updateModeUI();
+        console.log("BackgroundSelector: Reset to default");
+    }
+
+    // Event Listeners
+    if (toggle) toggle.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (overlay) overlay.addEventListener("click", closeModal);
+    modeButtons.forEach((btn) =>
+        btn.addEventListener("click", () => switchMode(btn.dataset.mode)),
+    );
+    if (saveBtn) saveBtn.addEventListener("click", saveAndApply);
+    if (resetBtn) resetBtn.addEventListener("click", resetToDefault);
+
+    // ESC to close
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+    });
+
+    // Initialize
+    console.log("BackgroundSelector: Initializing...");
+    const prefs = loadPreferences();
+    if (prefs.mode !== "random") {
+        applyBackground();
+    }
+
+    // Expose to window
+    window.backgroundSelector = {
+        getMode: () => currentMode,
+        getSelectedImages: () => selectedImages,
+        getSelectedImage: () => selectedImages[0] || null,
+        getCustomImage: () => customImageUrl,
+        getBgFrequency: () =>
+            frequencySelect ? frequencySelect.value : "reload",
+        applyBackground: applyBackground,
+    };
+</script>
+
+<style>
+    .hidden {
+        display: none !important;
+    }
+</style>

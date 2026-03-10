@@ -1,0 +1,31 @@
+---
+/**
+ * HeaderClock Component
+ * Displays brand title, real-time clock, and dynamic greeting
+ */
+import "../styles/components/HeaderClock.css";
+---
+
+<header class="header-clock fade-in">
+    <div class="brand-title" id="brand-title">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="brand-icon"
+            ><heading-1 xmlns="http://www.w3.org/2000/svg"
+                ><path d="M6 12h12"></path><path d="M6 20V4"></path><path
+                    d="M18 20V4"></path></heading-1
+            ></svg
+        >
+        GeniovaLink
+    </div>
+    <div class="clock-time" id="clock-time">--:--</div>
+    <div class="clock-greeting" id="clock-greeting">Buenos días.</div>
+</header>

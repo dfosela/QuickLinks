@@ -1,0 +1,16 @@
+/*
+ * DEPRECATED – Este archivo ya no se usa.
+ *
+ * El contenido ha sido dividido en:
+ *   - src/styles/base.css        → variables CSS, reset, layout, animaciones
+ *   - src/styles/widgets.css     → estilos compartidos de los widgets
+ *   - src/components/HeaderClock.css
+ *   - src/components/LinkGrid.css
+ *   - src/components/Customizer.css
+ *   - src/components/BackgroundSelector.css
+ *   - src/components/InterfaceCustomizer.css
+ *   - src/components/AlarmSystem.css
+ *   - src/components/PomodoroSystem.css
+ *
+ * index.astro ahora importa base.css y cada componente importa su propio CSS.
+ */

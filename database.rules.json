@@ -1,0 +1,38 @@
+{
+    "rules": {
+        "users": {
+            "$uid": {
+                ".read": "$uid === auth.uid || root.child('users').child(auth.uid).child('admin').val() === true",
+                ".write": "$uid === auth.uid",
+                "email": {
+                    ".validate": "newData.isString()"
+                },
+                "displayName": {
+                    ".validate": "newData.isString()"
+                },
+                "admin": {
+                    ".write": "(!data.exists() && newData.val() === false) || root.child('users').child(auth.uid).child('admin').val() === true",
+                    ".validate": "newData.isBoolean()"
+                },
+                "createdAt": {
+                    ".validate": "newData.isString()"
+                },
+                "lastLogin": {
+                    ".validate": "newData.isString()"
+                }
+            }
+        },
+        "widgets": {
+            ".read": true,
+            ".write": "root.child('users').child(auth.uid).child('admin').val() === true"
+        },
+        "admin_widgets": {
+            ".read": true,
+            ".write": "root.child('users').child(auth.uid).child('admin').val() === true"
+        },
+        "corporateLinks": {
+            ".read": true,
+            ".write": "root.child('users').child(auth.uid).child('admin').val() === true"
+        }
+    }
+}

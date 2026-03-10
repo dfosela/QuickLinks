@@ -1,0 +1,22 @@
+{
+    "name": "geniova-link",
+    "type": "module",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "astro dev",
+        "start": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "test": "vitest run --silent",
+        "deploy": "astro build && firebase deploy"
+    },
+    "dependencies": {
+        "astro": "^5.1.0",
+        "firebase": "^10.7.1"
+    },
+    "devDependencies": {
+        "@testing-library/dom": "^10.4.1",
+        "jsdom": "^28.0.0",
+        "vitest": "^4.0.18"
+    }
+}

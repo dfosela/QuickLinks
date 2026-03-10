@@ -1,0 +1,54 @@
+/* ==========================================================================
+   LoginStatus Component Styles
+   ========================================================================== */
+
+.login-btn {
+    position: fixed;
+    top: var(--space-6);
+    left: calc(var(--space-6) + 52px);
+    /* Next to customizer toggle */
+    background: rgba(255, 255, 255, 0.08);
+    /* Match other buttons */
+    color: rgba(255, 255, 255, 0.85);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    height: 40px;
+    /* Force height matching others */
+    padding: 0 12px;
+    border-radius: 10px;
+    /* Match others */
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.login-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+}
+
+/* Mobile Styles */
+@media (max-width: 599px) {
+    .btn-text {
+        display: none;
+    }
+
+    .login-btn {
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,268 @@
+---
+/**
+ * InterfaceCustomizer Component
+ * Allows users to adjust interface scale (font size, etc.)
+ */
+import "../styles/components/InterfaceCustomizer.css";
+---
+
+<!-- Interface Customizer Button -->
+<button
+    class="interface-customizer-toggle"
+    id="interface-customizer-toggle"
+    aria-label="Personalizar interfaz"
+    title="Tamaño y accesibilidad"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="3"></circle>
+        <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+        ></path>
+    </svg>
+</button>
+
+<!-- Interface Customizer Modal -->
+<div class="interface-customizer-modal" id="interface-customizer-modal">
+    <div class="ic-modal-content">
+        <div class="ic-modal-header">
+            <h2 class="ic-modal-title">Apariencia</h2>
+            <button
+                class="ic-modal-close"
+                id="ic-modal-close"
+                aria-label="Cerrar"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="ic-modal-body">
+            <p class="ic-description">
+                Ajusta el tamaño de la interfaz para una mejor legibilidad.
+            </p>
+
+            <h3 class="ic-section-title">Tamaño de Texto</h3>
+            <div class="ic-options">
+                <button class="ic-option-btn active" data-scale="normal">
+                    <span class="ic-icon">A</span>
+                    <span class="ic-label">Normal</span>
+                </button>
+                <button class="ic-option-btn" data-scale="large">
+                    <span class="ic-icon" style="font-size: 1.25em;">A</span>
+                    <span class="ic-label">Grande</span>
+                </button>
+                <button class="ic-option-btn" data-scale="xl">
+                    <span class="ic-icon" style="font-size: 1.5em;">A</span>
+                    <span class="ic-label">Extra Grande</span>
+                </button>
+            </div>
+
+            <h3 class="ic-section-title">Tipografía</h3>
+            <div class="ic-options">
+                <button
+                    class="ic-font-btn active"
+                    data-font="inter"
+                    style="font-family: 'Inter', sans-serif;"
+                >
+                    <span class="ic-label">Inter</span>
+                </button>
+                <button
+                    class="ic-font-btn"
+                    data-font="roboto"
+                    style="font-family: 'Roboto', sans-serif;"
+                >
+                    <span class="ic-label">Roboto</span>
+                </button>
+                <button
+                    class="ic-font-btn"
+                    data-font="montserrat"
+                    style="font-family: 'Montserrat', sans-serif;"
+                >
+                    <span class="ic-label">Montserrat</span>
+                </button>
+            </div>
+
+            <div class="ic-info">
+                La configuración se guardará automáticamente en este navegador.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="interface-customizer-overlay" id="interface-customizer-overlay">
+</div>
+
+<script>
+    /**
+     * Interface Customizer Logic
+     */
+
+    // DOM Elements
+    const toggleBtn = document.getElementById("interface-customizer-toggle");
+    const modal = document.getElementById("interface-customizer-modal");
+    const overlay = document.getElementById("interface-customizer-overlay");
+    const closeBtn = document.getElementById("ic-modal-close");
+    const optionBtns = document.querySelectorAll(".ic-option-btn");
+
+    // Constants
+    const STORAGE_KEY = "geniovaInterfaceScale";
+    const ROOT_ELEMENT = document.documentElement;
+
+    // Scales map
+    const SCALES = {
+        normal: "16px",
+        large: "18px",
+        xl: "20px",
+    };
+
+    // State
+    let currentScale = "normal";
+
+    // Load preferences
+    function loadPreferences() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        // @ts-ignore
+        if (saved && SCALES[saved]) {
+            currentScale = saved;
+        }
+        applyScale(currentScale);
+    }
+
+    // Apply scale
+    function applyScale(scaleKey) {
+        // @ts-ignore
+        if (SCALES[scaleKey]) {
+            // @ts-ignore
+            ROOT_ELEMENT.style.fontSize = SCALES[scaleKey];
+            updateUI(scaleKey);
+            currentScale = scaleKey;
+        }
+    }
+
+    // Update UI (active buttons)
+    // @ts-ignore
+    function updateUI(activeKey) {
+        optionBtns.forEach((btn) => {
+            if (btn instanceof HTMLElement) {
+                if (btn.dataset.scale === activeKey) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            }
+        });
+    }
+
+    // Save preferences
+    // @ts-ignore
+    function savePreferences(scaleKey) {
+        localStorage.setItem(STORAGE_KEY, scaleKey);
+    }
+
+    // Open Modal
+    function openModal() {
+        if (modal && overlay) {
+            modal.classList.add("open");
+            overlay.classList.add("visible");
+        }
+    }
+
+    // Close Modal
+    function closeModal() {
+        if (modal && overlay) {
+            modal.classList.remove("open");
+            overlay.classList.remove("visible");
+        }
+    }
+
+    // Event Listeners
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", openModal);
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+    }
+
+    if (overlay) {
+        overlay.addEventListener("click", closeModal);
+    }
+
+    optionBtns.forEach((btn) => {
+        if (btn instanceof HTMLElement) {
+            btn.addEventListener("click", () => {
+                const scale = btn.dataset.scale || "normal";
+                applyScale(scale);
+                savePreferences(scale);
+            });
+        }
+    });
+
+    // Initialize
+    console.log("InterfaceCustomizer: Initializing...");
+    loadPreferences();
+</script>
+
+<style>
+    /* Styles are mostly in main.css, ensuring consistency */
+    .ic-modal-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .ic-section-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 20px 0 10px 0;
+        font-weight: 600;
+    }
+    .ic-font-btn {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        border: 0.5px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 12px 0;
+        color: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .ic-font-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+    .ic-font-btn.active {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+        color: white;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+</style>

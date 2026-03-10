@@ -1,0 +1,87 @@
+/* ==========================================================================
+   GeniovaLink - Widgets Styles
+   Compartido por WidgetWeather, WidgetSaint, WidgetDailyInfo, WidgetSong
+   ========================================================================== */
+
+/* Widgets Container */
+.widgets-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Generic Widget Styles */
+.widget {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-5);
+    color: var(--color-white-90);
+    font-size: var(--font-size-sm);
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease backwards;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.widget.hidden {
+    display: none !important;
+}
+
+.widget-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.widget-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.widget-label {
+    opacity: 0.7;
+    margin-right: var(--space-1);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.widget-text {
+    font-weight: 500;
+}
+
+.widget-link {
+    color: var(--color-white);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: border-color 0.2s;
+}
+
+.widget-link:hover {
+    border-color: var(--color-white);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .widgets-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .widget {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}

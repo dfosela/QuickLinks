@@ -1,0 +1,726 @@
+---
+/**
+ * PomodoroSystem Component
+ * Displays the tomato icon and a Glassmorphism modal to manage a 25/5 timer
+ */
+import "../styles/components/PomodoroSystem.css";
+---
+
+<!-- Pomodoro System Button -->
+<button
+    class="pomodoro-system-toggle"
+    id="pomodoro-system-toggle"
+    aria-label="Temporizador Pomodoro"
+    title="Pomodoro / Descansos"
+>
+    <!-- Bomb Icon -->
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="11" cy="13" r="9"></circle>
+        <path
+            d="M14.35 4.65L16.3 2.7a2.41 2.41 0 0 1 3.4 0l.3.3a2.4 2.4 0 0 1 0 3.4l-1.95 1.95"
+        ></path>
+        <path d="m22 2-2.5 2.5"></path>
+    </svg>
+</button>
+
+<!-- Pomodoro System Modal -->
+<div class="pomodoro-system-modal" id="pomodoro-system-modal">
+    <div class="ic-modal-content">
+        <div class="ic-modal-header">
+            <h2 class="ic-modal-title">Pomodoro Timer</h2>
+            <button
+                class="ic-modal-close"
+                id="pomodoro-modal-close"
+                aria-label="Cerrar"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="ic-modal-body pomodoro-modal-body">
+            <!-- Mode Selection -->
+            <div class="pomodoro-modes">
+                <button class="pomodoro-mode-btn active" data-mode="pomodoro"
+                    >Pomodoro (25m)</button
+                >
+                <button class="pomodoro-mode-btn" data-mode="short-break"
+                    >Descanso (5m)</button
+                >
+            </div>
+
+            <!-- Timer Display -->
+            <div class="pomodoro-display-wrapper">
+                <div class="pomodoro-timer" id="pomodoro-timer-display">
+                    25:00
+                </div>
+                <div class="pomodoro-progress" id="pomodoro-progress"></div>
+            </div>
+
+            <!-- Controls -->
+            <div class="pomodoro-controls">
+                <button
+                    class="pomodoro-control-btn play-btn"
+                    id="pomodoro-start-btn"
+                    aria-label="Start"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><polygon points="5 3 19 12 5 21 5 3"></polygon></svg
+                    >
+                </button>
+                <button
+                    class="pomodoro-control-btn pause-btn hidden"
+                    id="pomodoro-pause-btn"
+                    aria-label="Pause"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><rect x="6" y="4" width="4" height="16"></rect><rect
+                            x="14"
+                            y="4"
+                            width="4"
+                            height="16"></rect></svg
+                    >
+                </button>
+                <button
+                    class="pomodoro-control-btn reset-btn"
+                    id="pomodoro-reset-btn"
+                    aria-label="Reset"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><path
+                            d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                        ></path><polyline points="3 3 3 8 8 8"></polyline></svg
+                    >
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="pomodoro-system-overlay" id="pomodoro-system-overlay"></div>
+
+<!-- Notification Modal (replaces alert) -->
+<div
+    class="pom-notify-modal"
+    id="pom-notify-modal"
+    role="dialog"
+    aria-modal="true"
+>
+    <div class="pom-notify-content">
+        <p class="pom-notify-message" id="pom-notify-message"></p>
+        <button class="pom-notify-btn" id="pom-notify-ok">Aceptar</button>
+    </div>
+</div>
+
+<!-- Confirm Modal (replaces confirm) -->
+<div
+    class="pom-confirm-modal"
+    id="pom-confirm-modal"
+    role="dialog"
+    aria-modal="true"
+>
+    <div class="pom-notify-content">
+        <p class="pom-notify-message" id="pom-confirm-message"></p>
+        <div class="pom-confirm-actions">
+            <button
+                class="pom-notify-btn pom-btn-cancel"
+                id="pom-confirm-cancel">Cancelar</button
+            >
+            <button class="pom-notify-btn pom-btn-ok" id="pom-confirm-ok"
+                >Confirmar</button
+            >
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Add internal layout styles replicating customizer where needed */
+
+    /* ── Notification / Confirm Modals ── */
+    .pom-notify-modal,
+    .pom-confirm-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.92);
+        width: 90%;
+        max-width: 360px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border: 0.5px solid rgba(255, 255, 255, 0.18);
+        border-radius: 20px;
+        z-index: 600;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .pom-notify-modal.open,
+    .pom-confirm-modal.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .pom-notify-content {
+        padding: 28px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .pom-notify-message {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 15px;
+        font-weight: 400;
+        text-align: center;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .pom-confirm-actions {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .pom-notify-btn {
+        flex: 1;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 0.5px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.12);
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .pom-notify-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .pom-btn-cancel {
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .pom-btn-ok {
+        background: rgba(255, 107, 107, 0.25);
+        border-color: rgba(255, 107, 107, 0.4);
+        color: #ff8787;
+    }
+
+    .pom-btn-ok:hover {
+        background: rgba(255, 107, 107, 0.38);
+    }
+
+    /* ── Main toggle button ── */
+    .pomodoro-system-toggle {
+        position: fixed;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 0.5px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 200;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .pomodoro-system-toggle:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px) rotate(15deg);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        color: #ff6b6b; /* Tomato red on hover */
+    }
+
+    .pomodoro-system-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        width: 90%;
+        max-width: 450px;
+        background: rgba(
+            255,
+            255,
+            255,
+            0.08
+        ); /* Transparent like standard modal */
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border: 0.5px solid rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        z-index: 400;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pomodoro-system-modal.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .pomodoro-system-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 399;
+    }
+
+    .pomodoro-system-overlay.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .pomodoro-modal-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 40px;
+    }
+
+    /* Modes */
+    .pomodoro-modes {
+        display: flex;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 30px;
+        width: 100%;
+    }
+
+    .pomodoro-mode-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 10px 0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .pomodoro-mode-btn:hover {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .pomodoro-mode-btn.active {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Timer Display */
+    .pomodoro-display-wrapper {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 40px;
+        box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .pomodoro-progress {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 4px solid transparent; /* Replaced practically by JS SVG ring or just simple css outline if you want, doing simple scale here */
+        /* Note: For a true circular progress bar, SVG is better, but CSS variables with conic-gradient can work */
+        background: conic-gradient(rgba(255, 107, 107, 0.8) 0%, transparent 0%);
+        border-radius: 50%;
+        -webkit-mask: radial-gradient(transparent 58%, black 60%);
+        mask: radial-gradient(transparent 58%, black 60%);
+        opacity: 0.8;
+        transition: background 1s linear;
+    }
+
+    .pomodoro-timer {
+        font-size: 72px;
+        font-weight: 300;
+        font-family: "Inter", sans-serif;
+        color: white;
+        letter-spacing: -2px;
+        z-index: 2;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Controls */
+    .pomodoro-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .pomodoro-control-btn {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        color: white;
+    }
+
+    .pomodoro-control-btn.hidden {
+        display: none;
+    }
+
+    .pomodoro-control-btn.play-btn {
+        background: rgba(255, 107, 107, 0.2);
+        border: 1px solid rgba(255, 107, 107, 0.4);
+        color: #ff8787;
+    }
+
+    .pomodoro-control-btn.pause-btn {
+        background: rgba(255, 169, 77, 0.2);
+        border: 1px solid rgba(255, 169, 77, 0.4);
+        color: #ffc078;
+    }
+
+    .pomodoro-control-btn.reset-btn {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .pomodoro-control-btn:hover {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+
+    .pomodoro-control-btn:active {
+        transform: scale(0.95);
+    }
+</style>
+
+<script>
+    /**
+     * GeniovaLink - Pomodoro System Logic
+     * Scoped to component
+     */
+
+    let timerInterval = null;
+    let currentMode = "pomodoro"; // "pomodoro" or "short-break"
+    let timeLeft = 25 * 60; // in seconds
+    let isRunning = false;
+
+    const MODES = {
+        pomodoro: 25 * 60,
+        "short-break": 5 * 60,
+    };
+
+    const POMODORO_SOUND_URL =
+        "https://actions.google.com/sounds/v1/alarms/spaceship_alarm.ogg";
+    const audioPlayer = new Audio(POMODORO_SOUND_URL);
+    audioPlayer.loop = false;
+
+    // ── Custom modal helpers ──
+    function showNotify(message) {
+        const modal = document.getElementById("pom-notify-modal");
+        const msg = document.getElementById("pom-notify-message");
+        const okBtn = document.getElementById("pom-notify-ok");
+        if (!modal || !msg) return;
+        msg.textContent = message;
+        modal.classList.add("open");
+        okBtn.onclick = () => modal.classList.remove("open");
+    }
+
+    function showConfirm(message, onConfirm, onCancel) {
+        const modal = document.getElementById("pom-confirm-modal");
+        const msg = document.getElementById("pom-confirm-message");
+        const okBtn = document.getElementById("pom-confirm-ok");
+        const cancelBtn = document.getElementById("pom-confirm-cancel");
+        if (!modal || !msg) return;
+        msg.textContent = message;
+        modal.classList.add("open");
+        okBtn.onclick = () => {
+            modal.classList.remove("open");
+            onConfirm && onConfirm();
+        };
+        cancelBtn.onclick = () => {
+            modal.classList.remove("open");
+            onCancel && onCancel();
+        };
+    }
+
+    function initPomodoro() {
+        console.log("Pomodoro Component Init");
+        const toggleBtn = document.getElementById("pomodoro-system-toggle");
+        const modal = document.getElementById("pomodoro-system-modal");
+        const overlay = document.getElementById("pomodoro-system-overlay");
+        const closeBtn = document.getElementById("pomodoro-modal-close");
+
+        const modeBtns = document.querySelectorAll(".pomodoro-mode-btn");
+        const timerDisplay = document.getElementById("pomodoro-timer-display");
+
+        const startBtn = document.getElementById("pomodoro-start-btn");
+        const pauseBtn = document.getElementById("pomodoro-pause-btn");
+        const resetBtn = document.getElementById("pomodoro-reset-btn");
+
+        if (!toggleBtn || !modal) return;
+
+        // Prevent double binding in Astro
+        if (toggleBtn.hasAttribute("data-initialized")) return;
+        toggleBtn.setAttribute("data-initialized", "true");
+
+        function openModal() {
+            modal.classList.add("open");
+            overlay.classList.add("visible");
+        }
+
+        function closeModal() {
+            modal.classList.remove("open");
+            overlay.classList.remove("visible");
+        }
+
+        function updateDisplay() {
+            if (!timerDisplay) return;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timeString = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+            timerDisplay.textContent = timeString;
+
+            // Sync with external display
+            const timerIndexDisplay = document.getElementById(
+                "pomodoro-timer-display-index",
+            );
+            if (timerIndexDisplay) {
+                timerIndexDisplay.textContent = timeString;
+            }
+        }
+
+        function toggleTimerVisibility() {
+            const timerBtn = document.getElementById("pomodoro-system-timer");
+            if (timerBtn) {
+                timerBtn.style.display = isRunning ? "flex" : "none";
+            }
+        }
+
+        function switchMode(mode) {
+            if (isRunning) {
+                showConfirm(
+                    "El temporizador está funcionando. ¿Seguro que quieres cambiar de modo?",
+                    () => {
+                        pauseTimer();
+                        doSwitchMode(mode);
+                    },
+                );
+                return;
+            }
+            doSwitchMode(mode);
+        }
+
+        function doSwitchMode(mode) {
+            currentMode = mode;
+            timeLeft = MODES[mode];
+
+            modeBtns.forEach((btn) => {
+                if (btn.dataset.mode === mode) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            updateDisplay();
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            isRunning = true;
+            startBtn.classList.add("hidden");
+            pauseBtn.classList.remove("hidden");
+            toggleTimerVisibility();
+
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateDisplay();
+                } else {
+                    timerFinished();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!isRunning) return;
+            isRunning = false;
+            clearInterval(timerInterval);
+            pauseBtn.classList.add("hidden");
+            startBtn.classList.remove("hidden");
+            toggleTimerVisibility();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            // Stop the alarm sound
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            timeLeft = MODES[currentMode];
+            updateDisplay();
+        }
+
+        function timerFinished() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isRunning = false;
+            pauseBtn.classList.add("hidden");
+            startBtn.classList.remove("hidden");
+            toggleTimerVisibility();
+
+            // Play alarm
+            audioPlayer.currentTime = 0;
+            audioPlayer
+                .play()
+                .catch((e) =>
+                    console.warn("Browser blocked audio playback:", e),
+                );
+
+            // Browser notification
+            if (Notification.permission === "granted") {
+                new Notification("Pomodoro Terminado", {
+                    body:
+                        currentMode === "pomodoro"
+                            ? "¡Es hora de un descanso!"
+                            : "¡A trabajar de nuevo!",
+                    icon: "/favicon.png",
+                });
+            } else if (Notification.permission !== "denied") {
+                Notification.requestPermission();
+            }
+
+            // Custom modal instead of alert
+            const msg =
+                currentMode === "pomodoro"
+                    ? "¡Pomodoro finalizado! Tómate un descanso."
+                    : "¡Descanso terminado! Volvemos a la tarea.";
+            showNotify(msg);
+        }
+
+        toggleBtn.addEventListener("click", openModal);
+
+        const timerBtn = document.getElementById("pomodoro-system-timer");
+        if (timerBtn) {
+            timerBtn.addEventListener("click", openModal);
+        }
+
+        closeBtn.addEventListener("click", closeModal);
+        overlay.addEventListener("click", closeModal);
+
+        startBtn.addEventListener("click", startTimer);
+        pauseBtn.addEventListener("click", pauseTimer);
+        resetBtn.addEventListener("click", resetTimer);
+
+        modeBtns.forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                switchMode(e.target.dataset.mode);
+            });
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission();
+        }
+
+        toggleTimerVisibility();
+        updateDisplay();
+    }
+
+    // Initialize logic reliably in Astro
+    document.addEventListener("DOMContentLoaded", initPomodoro);
+    document.addEventListener("astro:page-load", initPomodoro);
+    setTimeout(initPomodoro, 200);
+</script>
